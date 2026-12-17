@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GISOH — Government of India Service in Our Hands</title>
+  <style>
+    :root {
+      --green: #2e7d32;
+      --green-dark: #1b5e20;
+      --amber: #f59e0b;
+      --purple: #5b21b6;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .nav-pill.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+      font-weight: 600;
+    }
+    main {
+      max-width: 760px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .btn {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--green-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--green);
+      border: 1px solid var(--green);
+    }
+    .btn-outline:hover { background: #f0fdf4; }
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .btn-danger:hover { background: #b91c1c; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .choice-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+      text-align: left;
+    }
+    .choice-card:hover, .choice-card.selected {
+      border-color: var(--green);
+      background: #f0fdf4;
+    }
+    .doc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+    .danger-note {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .row-end {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .slide { display: none; }
+    .slide.active { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" onclick="go('slide01')">GISOH</a>
+    <div class="nav-pills" id="navSteps"></div>
+    <span id="topMeta" class="muted" style="margin:0;"></span>
+  </header>
+
+  <main>
+    <!-- SLIDE 1: WELCOME -->
+    <section id="slide01" class="card slide active" style="text-align:center;">
+      <h1 style="color:var(--green);font-size:40px;font-family:Georgia,serif;margin-bottom:4px;">GISOH</h1>
+      <p style="color:var(--purple);font-weight:600;margin-top:0;">(Government of India Service in Our Hands)</p>
+      <svg viewBox="0 0 280 200" width="220" height="160" aria-label="GISOH Logo">
+        <path d="M22 100 A118 82 0 0 1 140 18 L140 50 A76 52 0 0 0 64 100Z" fill="#f59e0b"/>
+        <path d="M140 18 A118 82 0 0 1 258 100 L216 100 A76 52 0 0 0 140 50Z" fill="#3f8c27"/>
+        <path d="M22 100 A118 82 0 0 0 140 182 L140 150 A76 52 0 0 1 64 100Z" fill="#3f8c27"/>
+        <path d="M140 182 A118 82 0 0 0 258 100 L216 100 A76 52 0 0 1 140 150Z" fill="#f59e0b"/>
+        <text x="140" y="116" text-anchor="middle" font-weight="900" font-size="44" fill="#3f8c27">GISOH</text>
+      </svg>
+      <div style="margin-top:16px;">
+        <button class="btn" onclick="go('slide02')">Continue to Account Setup →</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: OTP & LANGUAGE -->
+    <section id="slide02" class="card slide">
+      <h2>Account Verification &amp; Language</h2>
+      <p class="muted">Verify your mobile number and select your preferred portal language.</p>
+      <div class="grid-2">
+        <div>
+          <label>Mobile Number (+91)</label>
+          <input id="inpMobile" type="tel" maxlength="10" placeholder="Enter 10-digit mobile number">
+        </div>
+        <div>
+          <label>Preferred Language</label>
+          <select id="inpLang">
+            <option value="English">English</option>
+            <option value="తెలుగు (Telugu)">తెలుగు (Telugu)</option>
+            <option value="हिन्दी (Hindi)">हिन्दी (Hindi)</option>
+            <option value="தமிழ் (Tamil)">தமிழ் (Tamil)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>One-Time Password (OTP)</label>
+          <input id="inpOtp" type="text" maxlength="6" placeholder="Enter OTP (e.g., 123456)">
+        </div>
+        <div style="display:flex;align-items:center;padding-top:10px;">
+          <button type="button" class="btn btn-outline" onclick="alert('Demo OTP sent: 123456')">Send OTP</button>
+        </div>
+      </div>
+      <div class="row-end">
+        <button class="btn btn-outline" onclick="go('slide01')">← Back</button>
+        <button class="btn" onclick="saveAuth()">Verify &amp; Continue →</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 3-5: PROFILE CREATION & BIOMETRIC -->
+    <section id="slide03" class="card slide">
+      <h2>Citizen Profile &amp; Contract Setup</h2>
+      <p class="muted">Complete your profile details and facial biometric verification.</p>
+      <div class="grid-2">
+        <div>
+          <label>Full Name (as per Aadhaar)</label>
+          <input id="inpName" placeholder="Enter full name">
+        </div>
+        <div>
+          <label>Date of Birth</label>
+          <input id="inpDob" type="date" onchange="checkAge()">
+        </div>
+        <div>
+          <label>Aadhaar Number</label>
+          <input id="inpAadhaar" maxlength="12" placeholder="12-digit Aadhaar number">
+        </div>
+        <div>
+          <label>Ration Card Number</label>
+          <input id="inpRation" placeholder="Enter Ration Card number">
+        </div>
+        <div>
+          <label>Caste Certificate ID</label>
+          <input id="inpCaste" placeholder="e.g., CGC-2026-8812">
+        </div>
+        <div>
+          <label>Income Certificate ID</label>
+          <input id="inpIncome" placeholder="e.g., INC-2026-4410">
+        </div>
+      </div>
+      <div id="guardianBox" style="display:none;">
+        <label>Parent / Guardian Name (Required for Minors)</label>
+        <input id="inpGuardian" placeholder="Enter guardian full name">
+      </div>
+      <label>Residential Address</label>
+      <input id="inpAddress" placeholder="House No, Street, Mandal, District, State, PIN">
+
+      <div class="grid-2">
+        <div>
+          <label>Account Contract Period</label>
+          <input value="12 Months (Fixed Term)" disabled>
+        </div>
+        <div>
+          <label>Facial Biometric Capture</label>
+          <button type="button" id="bioBtn" class="btn btn-outline" style="width:100%;margin-top:4px;" onclick="captureBio()">📷 Capture Facial Biometric</button>
+        </div>
+      </div>
+      <div class="note">⚠️ <strong>Contract Terms:</strong> Accounts are bound to a 12-month period. Early logout/termination before contract completion forfeits the registration fee.</div>
+      <div class="row-end">
+        <button class="btn btn-outline" onclick="go('slide02')">← Back</button>
+        <button class="btn" onclick="saveProfile()">Save Profile &amp; Continue →</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ROLE SELECTION & UPI PAYMENT -->
+    <section id="slide06" class="card slide">
+      <h2>Select Login Category</h2>
+      <p class="muted">Choose your account category to proceed to the dashboard.</p>
+      <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="choice-card" id="roleStudent" onclick="selectRole('Student')">
+          <strong>🎓 Student</strong>
+          <p class="muted" style="margin:6px 0 0;">Access State &amp; Central scholarships and student schemes. Fee: ₹50</p>
+        </div>
+        <div class="choice-card" id="roleCustomer" onclick="selectRole('Customer')">
+          <strong>👤 Citizen / Customer</strong>
+          <p class="muted" style="margin:6px 0 0;">Access welfare, farmer, health, and pension schemes. Fee: ₹50</p>
+        </div>
+        <div class="choice-card" id="roleOfficer" onclick="selectRole('Verification Officer')">
+          <strong>🛡️ Verification Officer</strong>
+          <p class="muted" style="margin:6px 0 0;">Review, verify, digitally sign, or reject applications. Fee: ₹0</p>
+        </div>
+      </div>
+
+      <div id="upiBox" class="card" style="margin-top:16px;background:#f9fafb;display:none;">
+        <h3 style="margin-bottom:6px;">UPI Registration Payment — ₹50</h3>
+        <p class="muted" style="margin-top:0;">Mandatory one-time activation fee for 12-month Student / Customer access.</p>
+        <label>UPI ID</label>
+        <input id="inpUpi" placeholder="yourname@upi">
+        <div class="danger-note"><strong>Non-Refundable Warning:</strong> Logging out permanently or closing your account before the 12-month period ends is non-refundable.</div>
+      </div>
+
+      <div class="row-end">
+        <button class="btn btn-outline" onclick="go('slide03')">← Back</button>
+        <button class="btn" onclick="completeRole()">Proceed to Home Dashboard →</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: HOME DASHBOARD -->
+    <section id="slide07" class="card slide">
+      <h2>Home Dashboard</h2>
+      <p class="muted" id="welcomeText">Select a government portal to explore schemes and scholarships.</p>
+      <div class="grid-2">
+        <div class="choice-card" onclick="pickGov('State Government')">
+          <h3 style="color:var(--green);margin-bottom:6px;">🏛️ State Government</h3>
+          <p class="muted" style="margin:0;">State welfare schemes, Rythu/farmer support, and state post-matric scholarships.</p>
+        </div>
+        <div class="choice-card" onclick="pickGov('Central Government')">
+          <h3 style="color:var(--purple);margin-bottom:6px;">🇮🇳 Central Government</h3>
+          <p class="muted" style="margin:0;">National schemes (PM-JAY) and National Scholarship Portal (NSP) programs.</p>
+        </div>
+      </div>
+      <div class="row-end">
+        <button class="btn btn-outline" onclick="go('slide11')">📋 Track Applications &amp; Officer Validation</button>
+        <button class="btn btn-danger" onclick="earlyLogout()">Early Logout</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: SCHEME VS SCHOLARSHIP SELECTION -->
+    <section id="slide08" class="card slide">
+      <h2 id="govTitle">Government Services</h2>
+      <p class="muted">Select whether you want to apply for a Government Scheme or a Scholarship.</p>
+      <div class="grid-2">
+        <div class="choice-card" onclick="pickKind('Scheme')">
+          <h3>📜 Government Schemes</h3>
+          <p class="muted" style="margin:0;">Health insurance, farmer assistance, housing, and citizen welfare programs.</p>
+        </div>
+        <div class="choice-card" onclick="pickKind('Scholarship')">
+          <h3>🎓 Scholarships</h3>
+          <p class="muted" style="margin:0;">Post-matric fee reimbursement and central merit scholarships for students.</p>
+        </div>
+      </div>
+      <div class="row-end">
+        <button class="btn btn-outline" onclick="go('slide07')">← Back to Home</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: SCHEMES / SCHOLARSHIPS & VOICE SEARCH -->
+    <section id="slide09" class="card slide">
+      <h2 id="heading">Available Services</h2>
+      <div style="display:flex;gap:8px;margin:12px 0 18px;">
+        <input id="q" placeholder="Search in any language..." style="margin:0;">
+        <button id="mic" type="button" class="btn btn-outline" style="white-space:nowrap;">🎤 Mic</button>
+      </div>
+      <div id="list"></div>
+      <div class="row-end">
+        <button class="btn btn-outline" onclick="go('slide08')">← Back</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: SOFT COPY UPLOAD & BIOMETRIC -->
+    <section id="slide10" class="card slide">
+      <h2 id="itemTitle">Document Upload</h2>
+      <p class="muted">Click the camera icon beside each required soft-copy document to upload.</p>
+      <div id="docs"></div>
+      <div class="note">🔒 Submitting documents requires <strong>Facial Biometric Authentication</strong>.</div>
+      <div class="row-end">
+        <button class="btn btn-outline" onclick="go('slide09')">← Back</button>
+        <button id="submitBtn" class="btn">Facial Biometric &amp; Submit →</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: OFFICER VALIDATION & APPLICATION TRACKING -->
+    <section id="slide11" class="card slide">
+      <h2>Track Application &amp; Officer Validation</h2>
+      <p class="muted">Track phase progress, officer signature status, and rejection notifications.</p>
+      <div id="apps"></div>
+      <h3 style="margin-top:20px;">🔔 Phase Notifications</h3>
+      <ul id="notifs" style="padding-left:18px;font-size:14px;"></ul>
+      <div class="row-end">
+        <button class="btn btn-outline" onclick="go('slide07')">← Home Dashboard</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORE_KEY = 'gisoh_unified_state_v1';
+    const getStore = () => {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+      catch { return {}; }
+    };
+    const setStore = (patch) => {
+      const next = { ...getStore(), ...patch };
+      localStorage.setItem(STORE_KEY, JSON.stringify(next));
+      updateHeader();
+      return next;
+    };
+
+    const slides = [
+      { id: 'slide01', label: '1. Welcome' },
+      { id: 'slide02', label: '2. Auth' },
+      { id: 'slide03', label: '3. Profile' },
+      { id: 'slide06', label: '4. Role' },
+      { id: 'slide07', label: '5. Home' },
+      { id: 'slide08', label: '6. Category' },
+      { id: 'slide09', label: '7. Catalog' },
+      { id: 'slide10', label: '8. Upload' },
+      { id: 'slide11', label: '9. Tracking' }
+    ];
+
+    function updateHeader() {
+      const s = getStore();
+      const parts = [];
+      if (s.name) parts.push(s.name);
+      if (s.role) parts.push(s.role);
+      if (s.lang) parts.push(s.lang);
+      document.getElementById('topMeta').textContent = parts.join(' • ');
+    }
+
+    function go(slideId) {
+      document.querySelectorAll('.slide').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(slideId);
+      if (target) target.classList.add('active');
+
+      document.getElementById('navSteps').innerHTML = slides.map(st =>
+        `<button type="button" class="nav-pill ${st.id === slideId ? 'active' : ''}" onclick="go('${st.id}')">${st.label}</button>`
+      ).join('');
+
+      if (slideId === 'slide07') renderHome();
+      if (slideId === 'slide08') renderSelection();
+      if (slideId === 'slide09') renderCatalog();
+      if (slideId === 'slide10') renderUpload();
+      if (slideId === 'slide11') renderTracking();
+      updateHeader();
+    }
+
+    // Slide 2
+    function saveAuth() {
+      const mobile = document.getElementById('inpMobile').value.trim();
+      const otp = document.getElementById('inpOtp').value.trim();
+      const lang = document.getElementById('inpLang').value;
+      if (mobile.length < 10) return alert('Please enter a valid 10-digit mobile number.');
+      if (!otp) return alert('Please enter the OTP (e.g., 123456).');
+      setStore({ mobile, lang });
+      go('slide03');
+    }
+
+    // Slide 3
+    let bioCaptured = false;
+    function checkAge() {
+      const dob = document.getElementById('inpDob').value;
+      if (!dob) return;
+      const age = Math.floor((Date.now() - new Date(dob).getTime()) / (365.25 * 24 * 60 * 60 * 1000));
+      document.getElementById('guardianBox').style.display = age < 18 ? 'block' : 'none';
+    }
+    function captureBio() {
+      bioCaptured = true;
+      const btn = document.getElementById('bioBtn');
+      btn.textContent = '✓ Facial Biometric Verified';
+      btn.style.background = '#dcfce7';
+    }
+    function saveProfile() {
+      const name = document.getElementById('inpName').value.trim();
+      const dob = document.getElementById('inpDob').value;
+      const aadhaar = document.getElementById('inpAadhaar').value.trim();
+      const ration = document.getElementById('inpRation').value.trim();
+      const caste = document.getElementById('inpCaste').value.trim();
+      const income = document.getElementById('inpIncome').value.trim();
+      const address = document.getElementById('inpAddress').value.trim();
+      const guardian = document.getElementById('inpGuardian').value.trim();
+      if (!name || !dob || !aadhaar) return alert('Please fill in Name, Date of Birth, and Aadhaar Number.');
+      if (!bioCaptured) return alert('Please capture your Facial Biometric before continuing.');
+      setStore({ name, dob, aadhaar, ration, caste, income, address, guardian, contractMonths: 12 });
+      go('slide06');
+    }
+
+    // Slide 6
+    let chosenRole = getStore().role || '';
+    function selectRole(role) {
+      chosenRole = role;
+      document.getElementById('roleStudent').classList.toggle('selected', role === 'Student');
+      document.getElementById('roleCustomer').classList.toggle('selected', role === 'Customer');
+      document.getElementById('roleOfficer').classList.toggle('selected', role === 'Verification Officer');
+      document.getElementById('upiBox').style.display = (role === 'Student' || role === 'Customer') ? 'block' : 'none';
+    }
+    function completeRole() {
+      if (!chosenRole) return alert('Please select a login category.');
+      if (chosenRole !== 'Verification Officer') {
+        const upi = document.getElementById('inpUpi').value.trim();
+        if (!upi || !upi.includes('@')) return alert('Please enter a valid UPI ID (e.g., name@upi) to pay ₹50.');
+        if (!confirm('Confirm ₹50 UPI payment? Note: Fee is non-refundable upon early logout before 12 months.')) return;
+      }
+      setStore({ role: chosenRole, paid: chosenRole !== 'Verification Officer' });
+      go('slide07');
+    }
+
+    // Slide 7
+    function renderHome() {
+      const s = getStore();
+      document.getElementById('welcomeText').textContent =
+        `Welcome${s.name ? ', ' + s.name : ''}! Active Role: ${s.role || 'Citizen'} • Contract: 12 Months.`;
+    }
+    function pickGov(gov) {
+      setStore({ gov });
+      go('slide08');
+    }
+    function earlyLogout() {
+      if (confirm('WARNING: Early logout before the 12-month contract ends forfeits your ₹50 registration fee without refund. Continue?')) {
+        localStorage.removeItem(STORE_KEY);
+        location.reload();
+      }
+    }
+
+    // Slide 8
+    function renderSelection() {
+      const s = getStore();
+      document.getElementById('govTitle').textContent = `${s.gov || 'Government'} Services`;
+    }
+    function pickKind(kind) {
+      setStore({ kind });
+      go('slide09');
+    }
+
+    // Slide 9
+    function renderCatalog() {
+      const s = getStore();
+      const gov = s.gov || 'State Government';
+      const kind = s.kind || 'Scheme';
+      document.getElementById('heading').textContent = `${gov} — ${kind}s`;
+
+      const items = [
+        { id: 1, kind: 'Scheme', gov: 'State Government', name: 'State Rythu / Farmer Assistance', valid: '31 Mar 2027', elig: 'Eligible (Profile Match)' },
+        { id: 2, kind: 'Scheme', gov: 'Central Government', name: 'Ayushman Bharat PM-JAY', valid: '31 Dec 2027', elig: 'Eligible (Income & Ration Match)' },
+        { id: 3, kind: 'Scholarship', gov: 'State Government', name: 'Post-Matric Fee Reimbursement', valid: '30 Nov 2026', elig: s.role === 'Student' ? 'Eligible' : 'Requires Student Role' },
+        { id: 4, kind: 'Scholarship', gov: 'Central Government', name: 'NSP Central Sector Merit Scholarship', valid: '31 Dec 2026', elig: s.role === 'Student' ? 'Eligible' : 'Requires Student Role' }
+      ].filter(x => x.kind === kind && x.gov === gov);
+
+      const q = document.getElementById('q');
+      const list = document.getElementById('list');
+      const mic = document.getElementById('mic');
+
+      const draw = () => {
+        const term = q.value.toLowerCase();
+        list.innerHTML = items.filter(i => i.name.toLowerCase().includes(term)).map(i => `
+          <div class="doc-row">
+            <div>
+              <strong>${i.name}</strong><br>
+              <span class="muted">Validity: ${i.valid} • </span><span class="badge">${i.elig}</span>
+            </div>
+            <button class="btn" onclick="selectCatalogItem('${i.name.replace(/'/g, "\'")}')">Select →</button>
+          </div>
+        `).join('') || '<p class="muted">No matching items.</p>';
+      };
+
+      q.oninput = draw;
+      mic.onclick = () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { q.value = items[0]?.name.split(' ')[0] || ''; return draw(); }
+        const r = new SR();
+        r.lang = 'en-IN';
+        r.onresult = (e) => { q.value = e.results[0][0].transcript; draw(); };
+        r.start();
+      };
+      draw();
+    }
+
+    function selectCatalogItem(name) {
+      setStore({ selectedItem: name });
+      go('slide10');
+    }
+
+    // Slide 10
+    let uploadedDocs = {};
+    function renderUpload() {
+      const s = getStore();
+      uploadedDocs = {};
+      const itemTitle = document.getElementById('itemTitle');
+      itemTitle.textContent = s.selectedItem || 'Scheme / Scholarship Documents';
+      const req = ['Caste certificate', 'Income certificate', 'Aadhaar card'];
+      document.getElementById('docs').innerHTML = req.map((d, i) => `
+        <div class="doc-row">
+          <span><strong>${d}</strong> <small id="st${i}" class="muted"></small></span>
+          <label style="margin:0;cursor:pointer;font-size:20px;" title="Upload ${d}">
+            📷 <input type="file" style="display:none;" onchange="handleDocUpload(${i}, this)">
+          </label>
+        </div>
+      `).join('');
+
+      document.getElementById('submitBtn').onclick = () => {
+        if (Object.keys(uploadedDocs).length < req.length) {
+          return alert('Please upload all required documents via camera icon.');
+        }
+        if (!confirm('Confirm Facial Biometric Authentication to submit?')) return;
+        const curr = getStore();
+        const apps = curr.apps || [];
+        const id = 'GISOH-' + Math.floor(1000 + Math.random() * 9000);
+        apps.unshift({
+          id,
+          title: itemTitle.textContent,
+          phase: 'Sent to Officer for Validation & Signature',
+          status: 'Pending',
+          reason: ''
+        });
+        const notifs = curr.notifs || [];
+        notifs.unshift(`${id}: Submitted and moved to Officer Validation phase.`);
+        setStore({ apps, notifs });
+        go('slide11');
+      };
+    }
+
+    function handleDocUpload(idx, input) {
+      const fileName = input.files[0]?.name || 'captured.jpg';
+      uploadedDocs[idx] = fileName;
+      document.getElementById('st' + idx).textContent = '✓ ' + fileName;
+    }
+
+    // Slide 11
+    function renderTracking() {
+      const s = getStore();
+      const list = s.apps?.length ? s.apps : [{
+        id: 'GISOH-1001',
+        title: 'Sample Scheme Application',
+        phase: 'Officer Validation & Signature',
+        status: 'Pending',
+        reason: ''
+      }];
+      document.getElementById('apps').innerHTML = list.map((a, idx) => `
+        <div class="card" style="margin-bottom:12px;padding:14px;">
+          <strong>${a.id} — ${a.title}</strong>
+          <div class="muted" style="margin:4px 0;">Phase: ${a.phase} • Status: <span class="badge">${a.status}</span></div>
+          ${a.reason ? `<div class="danger-note"><strong>Rejection Reason:</strong> ${a.reason}</div>` : ''}
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="btn" style="padding:6px 10px;font-size:12px;" onclick="decide(${idx},'Verified & Signed','')">✍️ Officer Approve</button>
+            <button class="btn btn-danger" style="padding:6px 10px;font-size:12px;" onclick="rejectApp(${idx})">✕ Reject</button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('notifs').innerHTML = (s.notifs || ['No new notifications']).map(n => `<li>${n}</li>`).join('');
+    }
+
+    window.decide = (idx, status, reason) => {
+      const s = getStore();
+      const list = s.apps?.length ? s.apps : [{ id: 'GISOH-1001', title: 'Sample Scheme Application' }];
+      list[idx].status = status;
+      list[idx].phase = 'Completed';
+      list[idx].reason = reason;
+      s.notifs = [`${list[idx].id}: Officer update — ${status}${reason ? ' (' + reason + ')' : ''}`, ...(s.notifs || [])];
+      setStore({ apps: list, notifs: s.notifs });
+      renderTracking();
+    };
+
+    window.rejectApp = (idx) => {
+      const reason = prompt('Enter rejection reason from officer:', 'Income certificate expired');
+      if (reason) decide(idx, 'Rejected', reason);
+    };
+
+    // Initialize
+    go('slide01');
+  </script>
+</body>
+</html>
